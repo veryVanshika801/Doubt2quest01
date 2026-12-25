@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Setup — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="onboarding" data-title="Academic Setup">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content" style="max-width:920px;">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Academic <span class="accent-word accent-word--yellow">Setup</span></h1>
+              <p class="page-hero__sub">Pick your current learning path to load a clean, separate syllabus. You can switch anytime without losing doubts, quizzes, flashcards, XP, or past progress.</p>
+            </div>
+            <a href="syllabus.html" class="btn btn--outline btn--sm">Go to Syllabus</a>
+          </div>
+
+          <div class="alert alert--info" id="ob-auth-notice" hidden style="margin-bottom:1rem;">
+            <a href="../login.html" class="card-link">Log in</a> or <a href="../signup.html" class="card-link">create an account</a> to save your academic path and load your syllabus.
+          </div>
+
+          <!-- STEP 1: Category -->
+          <section class="surface-card" id="ob-step-1">
+            <h2 class="display-md" style="margin-bottom:0.35rem;">Where are you studying currently?</h2>
+            <p class="text-muted" style="font-size:0.9rem;margin-bottom:1.25rem;">Choose one option. We will only ask questions relevant to your path and keep syllabuses completely separate.</p>
+
+            <div class="grid-2" style="gap:1rem;">
+              <button type="button" class="surface-card ob-choice-card" data-ob-category="school" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:0.65rem;">
+                <span class="badge-icon" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--color-yellow-soft, #fff3b0);color:var(--color-ink, #191919);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <strong style="font-size:1.05rem;">A. School Student</strong>
+                <span class="text-muted" style="font-size:0.84rem;">Class 11 or Class 12 · Board, Stream, and Subjects kept strictly separate.</span>
+              </button>
+
+              <button type="button" class="surface-card ob-choice-card" data-ob-category="college" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:0.65rem;">
+                <span class="badge-icon" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--color-yellow-soft, #fff3b0);color:var(--color-ink, #191919);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                </span>
+                <strong style="font-size:1.05rem;">B. College Student</strong>
+                <span class="text-muted" style="font-size:0.84rem;">BTech, BCA, BSc, or Other · Organized by Year → Semester → Units → Topics.</span>
+              </button>
+
+              <button type="button" class="surface-card ob-choice-card" data-ob-category="exam" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:0.65rem;">
+                <span class="badge-icon" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--color-yellow-soft, #fff3b0);color:var(--color-ink, #191919);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+                </span>
+                <strong style="font-size:1.05rem;">C. Competitive Exam Preparation</strong>
+                <span class="text-muted" style="font-size:0.84rem;">JEE Main, JEE Advanced, NEET UG, or Other · Separate exam syllabuses.</span>
+              </button>
+
+              <button type="button" class="surface-card ob-choice-card" data-ob-category="custom" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:0.65rem;">
+                <span class="badge-icon" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--color-yellow-soft, #fff3b0);color:var(--color-ink, #191919);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>
+                </span>
+                <strong style="font-size:1.05rem;">D. Custom Learning / Self-Study</strong>
+                <span class="text-muted" style="font-size:0.84rem;">Build your own subject list, chapters, and topics — nothing unrelated added.</span>
+              </button>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:1.2rem;">
+              <a href="dashboard.html" class="btn btn--ghost btn--sm">Skip for now</a>
+            </div>
+          </section>
+
+          <!-- STEP 2A: SCHOOL -->
+          <section class="surface-card" id="ob-step-school" hidden>
+            <div class="card-head" style="margin-bottom:0.85rem;">
+              <div>
+                <h2 class="display-md">School Student Setup</h2>
+                <p class="text-muted" style="font-size:0.86rem;">Class 11 and Class 12 are kept strictly separate. JEE/NEET syllabuses are not mixed in.</p>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-ob-back>Back</button>
+            </div>
+            <form id="ob-school-form" class="form-stack">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="ob-school-board" class="form-label">Board</label>
+                  <select id="ob-school-board" class="form-select">
+                    <option value="CBSE">CBSE</option>
+                    <option value="ICSE/ISC">ICSE / ISC</option>
+                    <option value="State Board">State Board</option>
+                    <option value="IB/Cambridge/Other">IB / Cambridge / Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="ob-school-year" class="form-label">Academic year <span class="form-hint">(optional)</span></label>
+                  <input id="ob-school-year" class="form-input" placeholder="e.g. 2025-26" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="ob-school-class" class="form-label">Which class?</label>
+                  <select id="ob-school-class" class="form-select" required>
+                    <option value="cbse_11">Class 11</option>
+                    <option value="cbse_12">Class 12</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="ob-school-stream" class="form-label">Stream</label>
+                  <select id="ob-school-stream" class="form-select" required>
+                    <option value="Science">Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Humanities/Arts">Humanities / Arts</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Subjects to load for your class &amp; stream</label>
+                <div id="ob-school-subjects" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+              </div>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button type="submit" class="btn btn--dark" id="ob-school-submit">Save &amp; Load School Syllabus</button>
+                <button type="button" class="btn btn--ghost" data-ob-back>Change Category</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- STEP 2B: COLLEGE -->
+          <section class="surface-card" id="ob-step-college" hidden>
+            <div class="card-head" style="margin-bottom:0.85rem;">
+              <div>
+                <h2 class="display-md">College Student Setup</h2>
+                <p class="text-muted" style="font-size:0.86rem;">Structured as Year → Semester → Subjects → Units → Topics.</p>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-ob-back>Back</button>
+            </div>
+            <div class="alert alert--info" style="margin-bottom:1rem;font-size:0.84rem;">
+              <strong>Starter Template (Not Official University Syllabus):</strong> Generic college syllabi vary by university and regulation. Save your setup and upload your actual university syllabus PDF anytime.
+              <a href="pdf-learning.html?doc_type=official_syllabus" class="card-link" style="margin-left:0.35rem;">Upload Syllabus PDF</a>
+            </div>
+            <form id="ob-college-form" class="form-stack">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="ob-college-year" class="form-label">Which year are you studying in?</label>
+                  <select id="ob-college-year" class="form-select" required>
+                    <option value="Year 1">1st Year</option>
+                    <option value="Year 2">2nd Year</option>
+                    <option value="Year 3">3rd Year</option>
+                    <option value="Year 4">4th Year</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="ob-college-semester" class="form-label">Semester <span class="form-hint">(optional)</span></label>
+                  <select id="ob-college-semester" class="form-select">
+                    <option value="">All semesters in selected year</option>
+                    <option value="Sem 1">Semester 1</option>
+                    <option value="Sem 2">Semester 2</option>
+                    <option value="Sem 3">Semester 3</option>
+                    <option value="Sem 4">Semester 4</option>
+                    <option value="Sem 5">Semester 5</option>
+                    <option value="Sem 6">Semester 6</option>
+                    <option value="Sem 7">Semester 7</option>
+                    <option value="Sem 8">Semester 8</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="ob-college-course" class="form-label">Course &amp; branch</label>
+                  <select id="ob-college-course" class="form-select" required>
+                    <option value="btech_cse">BTech CSE</option>
+                    <option value="btech_aiml">BTech AIML</option>
+                    <option value="btech_ece">BTech ECE</option>
+                    <option value="btech_mech">BTech Mechanical</option>
+                    <option value="bca">BCA</option>
+                    <option value="bsc">BSc</option>
+                    <option value="custom">Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="ob-college-university" class="form-label">University / College name <span class="form-hint">(optional)</span></label>
+                  <input id="ob-college-university" class="form-input" placeholder="e.g. JNTU, Anna University, VTU, DU" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="ob-college-electives" class="form-label">Optional electives <span class="form-hint">(comma-separated)</span></label>
+                <input id="ob-college-electives" class="form-input" placeholder="e.g. UI/UX Design, Cloud Foundations, Discrete Structures" />
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.86rem;cursor:pointer;">
+                <input type="checkbox" id="ob-college-load-all" />
+                <span>Load all years of this starter template (instead of only my selected year)</span>
+              </label>
+              <div id="ob-college-preview" class="text-muted" style="font-size:0.84rem;"></div>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button type="submit" class="btn btn--dark" id="ob-college-submit">Save &amp; Load College Syllabus</button>
+                <button type="button" class="btn btn--ghost" data-ob-back>Change Category</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- STEP 2C: COMPETITIVE EXAM -->
+          <section class="surface-card" id="ob-step-exam" hidden>
+            <div class="card-head" style="margin-bottom:0.85rem;">
+              <div>
+                <h2 class="display-md">Competitive Exam Setup</h2>
+                <p class="text-muted" style="font-size:0.86rem;">JEE Main, JEE Advanced, and NEET UG are kept strictly separate.</p>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-ob-back>Back</button>
+            </div>
+            <form id="ob-exam-form" class="form-stack">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="ob-exam-select" class="form-label">Which exam are you preparing for?</label>
+                  <select id="ob-exam-select" class="form-select" required>
+                    <option value="jee_main">JEE Main</option>
+                    <option value="jee_advanced">JEE Advanced</option>
+                    <option value="neet_ug">NEET UG</option>
+                    <option value="custom">Other</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="ob-exam-year" class="form-label">Target exam year <span class="form-hint">(optional)</span></label>
+                  <input id="ob-exam-year" class="form-input" placeholder="e.g. 2026" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Core subjects for your selected exam</label>
+                <div id="ob-exam-subjects" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+              </div>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button type="submit" class="btn btn--dark" id="ob-exam-submit">Save &amp; Load Exam Syllabus</button>
+                <button type="button" class="btn btn--ghost" data-ob-back>Change Category</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- STEP 2D: CUSTOM LEARNING -->
+          <section class="surface-card" id="ob-step-custom" hidden>
+            <div class="card-head" style="margin-bottom:0.85rem;">
+              <div>
+                <h2 class="display-md">Custom Learning Setup</h2>
+                <p class="text-muted" style="font-size:0.86rem;">Study any subject or course on your own terms. No unrelated subjects will be added automatically.</p>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-ob-back>Back</button>
+            </div>
+            <form id="ob-custom-form" class="form-stack">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="ob-custom-goal" class="form-label">Learning goal <span class="form-hint">(optional)</span></label>
+                  <input id="ob-custom-goal" class="form-input" placeholder="e.g. Backend Engineering, Biology Foundations, GATE CS" />
+                </div>
+                <div class="form-field">
+                  <label for="ob-custom-year" class="form-label">Timeline / Year <span class="form-hint">(optional)</span></label>
+                  <input id="ob-custom-year" class="form-input" placeholder="e.g. 2025-26 or 12 weeks" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="ob-custom-subjects" class="form-label">Your subjects <span class="form-hint">(comma-separated, 1–10)</span></label>
+                <input id="ob-custom-subjects" class="form-input" placeholder="e.g. Data Structures, SQL, System Design" required />
+              </div>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;">
+                <button type="submit" class="btn btn--dark" id="ob-custom-submit">Save Custom Learning Profile</button>
+                <button type="button" class="btn btn--ghost" data-ob-back>Change Category</button>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/onboarding.js" defer></script>
+  </body>
+</html>

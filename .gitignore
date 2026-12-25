@@ -1,0 +1,27 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Runtime databases and secrets
+data/*
+!data/.gitkeep
+backend/data/*
+!backend/data/.gitkeep
+
+# User uploads
+uploads/*
+!uploads/.gitkeep
+
+# Temporary files
+.DS_Store
+*.log
+npm-debug.log*
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/

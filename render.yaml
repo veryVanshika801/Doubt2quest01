@@ -1,0 +1,34 @@
+# Render Blueprint for DOUBT2QUEST (100% Free: Render Free + Turso Free libSQL)
+# Deploy from Render Dashboard -> New -> Blueprint after pushing this repo to GitHub.
+# No payment information or persistent disk required.
+services:
+  - type: web
+    name: doubt2quest
+    runtime: node
+    plan: free
+    numInstances: 1
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: APP_ENV
+        value: production
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-helium
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: AI_REQUEST_TIMEOUT_SECONDS
+        value: "60"
+      - key: MAX_UPLOAD_MB
+        value: "10"

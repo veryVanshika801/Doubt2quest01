@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My AI Memory — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="memory" data-title="My AI Memory">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">My <span class="accent-word accent-word--yellow">AI Memory</span></h1>
+              <p class="page-hero__sub">Inspect, filter, export, import, and control what DOUBT2QUEST remembers across your learning sessions.</p>
+            </div>
+            <div class="page-hero__actions">
+              <button type="button" class="btn btn--outline btn--sm" id="memory-sync-btn">Sync Existing Records</button>
+              <a href="doubt.html" class="btn btn--dark btn--sm">Ask a Doubt</a>
+            </div>
+          </div>
+
+          <div class="demo-banner" id="memory-status-banner">
+            <span id="memory-status-text"><strong>Persistent Memory:</strong> Sign in to view your structured student memory, timeline, mistake patterns, and portable backups.</span>
+          </div>
+
+          <!-- Auth-required notice (shown only when signed out) -->
+          <section class="surface-card" id="memory-auth-card" hidden>
+            <h2 class="card-title" style="margin-bottom:0.5rem;">Sign in to access your AI Memory</h2>
+            <p class="text-muted" style="font-size:0.92rem;margin-bottom:1rem;">
+              Every student's long-term memory is strictly isolated to their own account and never shared across users.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a href="../login.html" class="btn btn--dark">Log In</a>
+              <a href="../signup.html" class="btn btn--outline">Create Account</a>
+            </div>
+          </section>
+
+          <div id="memory-workspace" hidden>
+            <!-- KPI Strip -->
+            <section class="kpi-grid kpi-grid--4" style="margin-bottom:1.2rem;">
+              <article class="kpi-card">
+                <div class="kpi-card__label">Stored Memories</div>
+                <div class="kpi-card__value tabular-nums" id="mem-kpi-total">0</div>
+                <div class="kpi-card__sub" id="mem-kpi-breakdown">0 profile · 0 history · 0 knowledge</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-card__label">AI Retrievals</div>
+                <div class="kpi-card__value tabular-nums" id="mem-kpi-retrievals">0</div>
+                <div class="kpi-card__sub">Times memory informed responses</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-card__label">Concept Tracking</div>
+                <div class="kpi-card__value tabular-nums" id="mem-kpi-mistakes">0</div>
+                <div class="kpi-card__sub" id="mem-kpi-mistakes-sub">0 recurring · 0 improving</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-card__label">Personalization</div>
+                <div class="kpi-card__value" id="mem-kpi-status">ON</div>
+                <div class="kpi-card__sub" id="mem-kpi-style">Style: Default</div>
+              </article>
+            </section>
+
+            <!-- Section Tabs -->
+            <nav class="filter-bar memory-tabs" aria-label="Memory sections" style="margin-bottom:1.2rem;">
+              <button type="button" class="filter-btn is-active" data-mem-tab="overview">Overview &amp; Memories</button>
+              <button type="button" class="filter-btn" data-mem-tab="timeline">Timeline</button>
+              <button type="button" class="filter-btn" data-mem-tab="portability">Export / Import</button>
+              <button type="button" class="filter-btn" data-mem-tab="controls">Controls &amp; Privacy</button>
+              <button type="button" class="filter-btn" data-mem-tab="demo">PS08 Demo &amp; Eval</button>
+            </nav>
+
+            <!-- TAB 1: Overview & Memories -->
+            <section class="memory-panel" id="mem-panel-overview">
+              <div class="grid-2" style="margin-bottom:1.2rem;">
+                <article class="surface-card">
+                  <div class="card-head">
+                    <h2 class="card-title">Student Profile Memory</h2>
+                    <a href="settings.html" class="card-link">Edit Profile</a>
+                  </div>
+                  <div class="stack-list" id="mem-profile-list"></div>
+                </article>
+                <article class="surface-card">
+                  <div class="card-head">
+                    <h2 class="card-title">Mistake Patterns &amp; Understanding</h2>
+                    <a href="revision.html" class="card-link">Revision Coach</a>
+                  </div>
+                  <p class="text-muted" style="font-size:0.82rem;margin-bottom:0.75rem;">
+                    A single incorrect answer is recorded gently as an isolated mistake — concepts are only flagged for extra focus when difficulties recur.
+                  </p>
+                  <div class="stack-list" id="mem-mistakes-list"></div>
+                </article>
+              </div>
+
+              <article class="surface-card">
+                <div class="card-head">
+                  <h2 class="card-title">Structured Memory Records</h2>
+                  <button type="button" class="btn btn--yellow btn--sm" id="mem-toggle-add-btn">Add Goal / Note</button>
+                </div>
+
+                <!-- Collapsible Manual Add Form -->
+                <form id="mem-add-form" class="form-stack memory-add-box" hidden>
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label for="mem-add-category" class="form-label">Category</label>
+                      <select id="mem-add-category" class="form-select">
+                        <option value="profile">Profile / Goal</option>
+                        <option value="knowledge">Knowledge Note</option>
+                        <option value="interaction">Preference / Context</option>
+                        <option value="history">Learning History</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="mem-add-subject" class="form-label">Subject</label>
+                      <input id="mem-add-subject" class="form-input" placeholder="e.g. Computer Science" value="General" maxlength="80" />
+                    </div>
+                    <div class="form-field">
+                      <label for="mem-add-topic" class="form-label">Topic</label>
+                      <input id="mem-add-topic" class="form-input" placeholder="e.g. Exam Goal" value="Learning Goal" maxlength="120" />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="mem-add-title" class="form-label">Short Title</label>
+                    <input id="mem-add-title" class="form-input" placeholder="e.g. Prepare for Data Structures viva using analogies" maxlength="160" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="mem-add-content" class="form-label">Memory Details</label>
+                    <textarea id="mem-add-content" class="form-textarea" rows="3" placeholder="Write the learning goal, reminder, or context you want the AI tutor to remember." maxlength="900" required></textarea>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                    <button type="submit" class="btn btn--dark btn--sm">Save Memory</button>
+                    <button type="button" class="btn btn--ghost btn--sm" id="mem-cancel-add-btn">Cancel</button>
+                  </div>
+                </form>
+
+                <!-- Search & Filters -->
+                <div class="memory-filter-row">
+                  <div class="filter-bar" id="mem-category-filters">
+                    <button type="button" class="filter-btn is-active" data-mem-cat="">All</button>
+                    <button type="button" class="filter-btn" data-mem-cat="profile">Profile</button>
+                    <button type="button" class="filter-btn" data-mem-cat="history">History</button>
+                    <button type="button" class="filter-btn" data-mem-cat="knowledge">Knowledge</button>
+                    <button type="button" class="filter-btn" data-mem-cat="interaction">Interaction</button>
+                  </div>
+                  <div class="memory-filter-inputs">
+                    <select id="mem-subject-filter" class="form-select" aria-label="Filter by subject">
+                      <option value="">All subjects</option>
+                    </select>
+                    <input id="mem-search-input" type="search" class="form-input" placeholder="Search memories..." aria-label="Search memories" />
+                  </div>
+                </div>
+
+                <div class="stack-list" id="mem-records-list" style="margin-top:1rem;"></div>
+              </article>
+            </section>
+
+            <!-- TAB 2: Timeline -->
+            <section class="memory-panel" id="mem-panel-timeline" hidden>
+              <article class="surface-card">
+                <div class="card-head">
+                  <h2 class="card-title">Chronological Memory Timeline</h2>
+                  <button type="button" class="btn btn--outline btn--sm" id="tl-reset-btn">Clear Filters</button>
+                </div>
+                <form id="tl-filter-form" class="memory-timeline-filters">
+                  <div class="form-field">
+                    <label for="tl-subject" class="form-label">Subject</label>
+                    <select id="tl-subject" class="form-select">
+                      <option value="">All subjects</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="tl-type" class="form-label">Event type</label>
+                    <select id="tl-type" class="form-select">
+                      <option value="">All event types</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="tl-topic" class="form-label">Topic</label>
+                    <input id="tl-topic" class="form-input" placeholder="e.g. Recursion" />
+                  </div>
+                  <div class="form-field">
+                    <label for="tl-from" class="form-label">From</label>
+                    <input id="tl-from" type="date" class="form-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="tl-to" class="form-label">To</label>
+                    <input id="tl-to" type="date" class="form-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="tl-q" class="form-label">Keyword</label>
+                    <input id="tl-q" type="search" class="form-input" placeholder="Search events..." />
+                  </div>
+                </form>
+                <div style="margin-top:0.8rem;">
+                  <button type="button" class="btn btn--dark btn--sm" id="tl-apply-btn">Apply Filters</button>
+                </div>
+                <div class="stack-list" id="tl-events-list" style="margin-top:1.1rem;"></div>
+              </article>
+            </section>
+
+            <!-- TAB 3: Export / Import -->
+            <section class="memory-panel" id="mem-panel-portability" hidden>
+              <div class="grid-2">
+                <article class="surface-card">
+                  <h2 class="card-title" style="margin-bottom:0.5rem;">Export Portable Memory</h2>
+                  <p class="text-muted" style="font-size:0.9rem;margin-bottom:1rem;">
+                    Download your structured memory in the versioned <code>doubt2quest.memory.v1</code> JSON format. Emails, password hashes, tokens, and internal account IDs are never included.
+                  </p>
+                  <button type="button" class="btn btn--dark" id="mem-export-btn">Download Memory Backup (.json)</button>
+                  <div id="mem-export-feedback" class="alert alert--info" hidden style="margin-top:1rem;">
+                    <span id="mem-export-feedback-text"></span>
+                  </div>
+                </article>
+
+                <article class="surface-card">
+                  <h2 class="card-title" style="margin-bottom:0.5rem;">Import Portable Memory</h2>
+                  <p class="text-muted" style="font-size:0.9rem;margin-bottom:0.85rem;">
+                    Upload a backup file or paste JSON below. Every import is validated, sanitized, and previewed before anything is written to your account.
+                  </p>
+                  <div class="form-stack">
+                    <div class="form-field">
+                      <label for="mem-import-file" class="form-label">Choose JSON file</label>
+                      <input id="mem-import-file" type="file" accept=".json,application/json" class="form-input" />
+                    </div>
+                    <div class="form-field">
+                      <label for="mem-import-textarea" class="form-label">Or paste memory JSON</label>
+                      <textarea id="mem-import-textarea" class="form-textarea" rows="6" placeholder='{"format":"doubt2quest.memory.v1","schema_version":"1.0","memories":[...]}'></textarea>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                      <button type="button" class="btn btn--outline" id="mem-preview-import-btn">Validate &amp; Preview</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <article class="surface-card" id="mem-import-preview-card" hidden style="margin-top:1.2rem;">
+                <div class="card-head">
+                  <h2 class="card-title">Import Validation Preview</h2>
+                  <span class="status-text status-text--ok" id="mem-preview-badge">Valid backup</span>
+                </div>
+                <p class="text-muted" id="mem-preview-summary" style="font-size:0.9rem;margin-bottom:1rem;"></p>
+                <div class="stack-list" id="mem-preview-items" style="margin-bottom:1.1rem;"></div>
+
+                <div class="form-row" style="align-items:end;">
+                  <div class="form-field">
+                    <label for="mem-import-mode" class="form-label">Import mode</label>
+                    <select id="mem-import-mode" class="form-select">
+                      <option value="merge">Merge (keep existing, skip duplicates)</option>
+                      <option value="replace">Replace (clear current memory first)</option>
+                    </select>
+                  </div>
+                  <div class="form-field" id="mem-replace-confirm-wrap" hidden>
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;cursor:pointer;padding-bottom:0.5rem;">
+                      <input type="checkbox" id="mem-replace-confirm-chk" />
+                      <span>I confirm replacing my existing personal AI memory.</span>
+                    </label>
+                  </div>
+                </div>
+                <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.65rem;">
+                  <button type="button" class="btn btn--dark" id="mem-apply-import-btn">Run Import</button>
+                  <button type="button" class="btn btn--ghost" id="mem-cancel-import-btn">Cancel Preview</button>
+                </div>
+              </article>
+            </section>
+
+            <!-- TAB 4: Controls & Privacy -->
+            <section class="memory-panel" id="mem-panel-controls" hidden>
+              <div class="grid-2">
+                <article class="surface-card">
+                  <h2 class="card-title" style="margin-bottom:0.5rem;">AI Personalization Controls</h2>
+                  <div class="switch-row">
+                    <div>
+                      <strong>Use Long-Term Memory in AI Responses</strong>
+                      <div class="text-muted" style="font-size:0.82rem;">When OFF, no stored memories are retrieved or sent to Gemini, and new interactions are not saved to AI memory.</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="ctrl-memory-enabled" checked />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="form-field" style="margin-top:1rem;">
+                    <label for="ctrl-style-select" class="form-label">Preferred Explanation Style</label>
+                    <select id="ctrl-style-select" class="form-select">
+                      <option value="">Default (no fixed preference)</option>
+                      <option value="balanced">Balanced</option>
+                      <option value="simpler">Simpler explanations</option>
+                      <option value="example">Example-first</option>
+                      <option value="analogy">Real-world analogies</option>
+                      <option value="step_by_step">Step-by-step breakdowns</option>
+                    </select>
+                  </div>
+                  <div style="margin-top:1rem;">
+                    <button type="button" class="btn btn--dark btn--sm" id="ctrl-save-style-btn">Save Style Preference</button>
+                  </div>
+                </article>
+
+                <article class="surface-card">
+                  <h2 class="card-title" style="margin-bottom:0.5rem;">Clear Memory by Category</h2>
+                  <p class="text-muted" style="font-size:0.86rem;margin-bottom:0.9rem;">
+                    Click once to arm deletion, then click again to confirm. Your account, XP, doubts, quizzes, and PDFs remain untouched.
+                  </p>
+                  <div class="stack-list" id="ctrl-clear-categories">
+                    <div class="list-item">
+                      <div class="list-item__main">
+                        <div class="list-item__title">Profile Memory</div>
+                        <div class="list-item__meta">Goals, academic context, and style memory</div>
+                      </div>
+                      <button type="button" class="btn btn--outline btn--sm" data-clear-cat="profile">Clear Profile</button>
+                    </div>
+                    <div class="list-item">
+                      <div class="list-item__main">
+                        <div class="list-item__title">Learning History Memory</div>
+                        <div class="list-item__meta">Doubts, quizzes, flashcards, PDFs, quests, revisions</div>
+                      </div>
+                      <button type="button" class="btn btn--outline btn--sm" data-clear-cat="history">Clear History</button>
+                    </div>
+                    <div class="list-item">
+                      <div class="list-item__main">
+                        <div class="list-item__title">Knowledge Memory</div>
+                        <div class="list-item__meta">Understood concepts, learning gaps, and practice notes</div>
+                      </div>
+                      <button type="button" class="btn btn--outline btn--sm" data-clear-cat="knowledge">Clear Knowledge</button>
+                    </div>
+                    <div class="list-item">
+                      <div class="list-item__main">
+                        <div class="list-item__title">Interaction Memory</div>
+                        <div class="list-item__meta">Follow-up context and explanation style requests</div>
+                      </div>
+                      <button type="button" class="btn btn--outline btn--sm" data-clear-cat="interaction">Clear Interaction</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <article class="surface-card" style="margin-top:1.2rem;">
+                <h2 class="card-title" style="margin-bottom:0.45rem;">Clear All Personal AI Memory</h2>
+                <p class="text-muted" style="font-size:0.88rem;margin-bottom:1rem;">
+                  Removes every record from your AI memory store, mistake tracker, and memory timeline. Your account login, XP, streak, doubts, quizzes, flashcards, and uploaded PDFs are <strong>preserved</strong>.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+                  <button type="button" class="btn btn--outline" id="ctrl-clear-all-btn">Clear All AI Memory</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="ctrl-clear-all-cancel" hidden>Cancel</button>
+                </div>
+              </article>
+            </section>
+
+            <!-- TAB 5: PS08 Demo & Eval -->
+            <section class="memory-panel" id="mem-panel-demo" hidden>
+              <div class="grid-2">
+                <article class="surface-card">
+                  <div class="card-head">
+                    <h2 class="card-title">PS08 Demonstration Checklist</h2>
+                    <span class="status-text status-text--info tabular-nums" id="demo-progress-label">0 / 10</span>
+                  </div>
+                  <p class="text-muted" style="font-size:0.84rem;margin-bottom:0.9rem;">
+                    Every checkmark below is computed live from your real database records — nothing is simulated or hardcoded.
+                  </p>
+                  <div class="stack-list" id="demo-steps-list"></div>
+                </article>
+
+                <article class="surface-card">
+                  <div class="card-head">
+                    <h2 class="card-title">Live Memory Health Checks</h2>
+                    <button type="button" class="btn btn--outline btn--sm" id="eval-refresh-btn">Re-run Checks</button>
+                  </div>
+                  <p class="text-muted" id="eval-note" style="font-size:0.84rem;margin-bottom:0.9rem;">
+                    Running structural checks on your account schema, privacy hygiene, validation, and sanitization rules.
+                  </p>
+                  <div class="stack-list" id="eval-checks-list"></div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/memory.js" defer></script>
+  </body>
+</html>

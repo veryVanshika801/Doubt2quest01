@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Planner — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="planner" data-title="Study Planner">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Study <span class="accent-word accent-word--yellow">Planner</span></h1>
+              <p class="page-hero__sub">Schedule tasks by subject, topic, priority, and duration. View your weekly plan at a glance.</p>
+            </div>
+            <div class="filter-bar" id="planner-view-tabs">
+              <button type="button" class="filter-btn is-active" data-pview="week">Weekly View</button>
+              <button type="button" class="filter-btn" data-pview="list">Daily Task List</button>
+            </div>
+          </div>
+
+          <div class="grid-asym">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.9rem;">Add Study Task</h2>
+              <form id="planner-add-form" class="form-stack">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="task-title" class="form-label">Topic / Task</label>
+                    <input id="task-title" class="form-input" placeholder="e.g. Practise Definite Integrals" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="task-subject" class="form-label">Subject</label>
+                    <select id="task-subject" class="form-select">
+                      <option>Mathematics</option>
+                      <option>Physics</option>
+                      <option>Chemistry</option>
+                      <option>Computer Science</option>
+                      <option>Biology</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-field">
+                    <label for="task-date" class="form-label">Date</label>
+                    <input id="task-date" type="date" class="form-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="task-priority" class="form-label">Priority</label>
+                    <select id="task-priority" class="form-select">
+                      <option value="High">High</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Low">Low</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="task-duration" class="form-label">Duration (mins)</label>
+                    <input id="task-duration" type="number" min="10" max="240" step="5" value="45" class="form-input" />
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn--dark">Add Task</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.9rem;">Generate Study Schedule</h2>
+              <form id="planner-gen-form" class="form-stack">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="gen-subject" class="form-label">Subject</label>
+                    <input id="gen-subject" class="form-input" placeholder="e.g. Physics" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="gen-deadline" class="form-label">Target Deadline</label>
+                    <input id="gen-deadline" type="date" class="form-input" required />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="gen-minutes" class="form-label">Available Minutes / Day</label>
+                  <input id="gen-minutes" type="number" min="20" max="360" step="5" value="60" class="form-input" />
+                </div>
+                <div class="form-field">
+                  <label for="gen-topics" class="form-label">Topics (comma or newline separated)</label>
+                  <textarea id="gen-topics" class="form-textarea" rows="2" placeholder="Kinematics, Laws of Motion, Work & Energy" required></textarea>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn--yellow btn--sm">Auto-Schedule Topics</button>
+                  <button type="button" class="btn btn--outline btn--sm" id="gen-import-syllabus-btn">Import Pending from Syllabus</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <section class="surface-card" id="planner-week-view">
+            <div class="card-head">
+              <h2 class="card-title">This Week Schedule</h2>
+              <span class="text-muted" id="planner-summary-label" style="font-size:0.8rem;">Synced to SQLite</span>
+            </div>
+            <div class="calendar-grid" id="planner-calendar"></div>
+          </section>
+
+          <section class="surface-card" id="planner-list-view" hidden>
+            <div class="card-head">
+              <h2 class="card-title">All Planned Tasks</h2>
+              <span class="text-muted" id="planner-task-count" style="font-size:0.8rem;">0 tasks</span>
+            </div>
+            <div class="stack-list" id="planner-task-list"></div>
+          </section>
+
+          <section class="surface-card" id="planner-recs-card" hidden>
+            <div class="card-head">
+              <h2 class="card-title">Recommended from Your Syllabus</h2>
+              <a href="syllabus.html" class="card-link">Open Syllabus →</a>
+            </div>
+            <div class="stack-list" id="planner-recs-list"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/planner.js" defer></script>
+  </body>
+</html>

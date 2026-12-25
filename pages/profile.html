@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="profile" data-title="Profile">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content" id="profile-page-root">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Student <span class="accent-word accent-word--dark">Profile</span></h1>
+              <p class="page-hero__sub">Overview of your learning identity, preferred subjects, XP level, and statistics.</p>
+            </div>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <a href="onboarding.html" class="btn btn--outline">Change Academic Setup</a>
+              <a href="settings.html" class="btn btn--dark">Edit Profile &amp; Settings</a>
+            </div>
+          </div>
+
+          <section class="surface-card surface-card--yellow">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;">
+              <div class="avatar-circle avatar-circle--dark" id="profile-avatar-lg" style="width:72px;height:72px;font-size:1.5rem;">ST</div>
+              <div>
+                <h2 class="display-md" id="profile-name">Student</h2>
+                <div class="meta-line" style="color:var(--color-ink-soft);margin-top:0.2rem;">
+                  <span id="profile-email">student@doubt2quest.local</span><span>·</span>
+                  <span id="profile-level-text" style="text-transform:capitalize;">Undergraduate</span><span>·</span>
+                  <span class="tabular-nums" id="profile-level-meta">Level 1 · 0 XP</span>
+                </div>
+                <div class="meta-line" id="profile-track-meta" style="color:var(--color-ink-soft);margin-top:0.35rem;font-weight:600;">Custom / Personal</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="kpi-grid kpi-grid--4" id="profile-kpis">
+            <div class="kpi-card"><div class="kpi-card__label">Total XP</div><div class="kpi-card__value tabular-nums">0</div><div class="kpi-card__sub">Loading...</div></div>
+            <div class="kpi-card"><div class="kpi-card__label">Doubts Solved</div><div class="kpi-card__value tabular-nums">0</div><div class="kpi-card__sub">Loading...</div></div>
+            <div class="kpi-card"><div class="kpi-card__label">Quizzes Completed</div><div class="kpi-card__value tabular-nums">0</div><div class="kpi-card__sub">Loading...</div></div>
+            <div class="kpi-card"><div class="kpi-card__label">Current Streak</div><div class="kpi-card__value tabular-nums">0 days</div><div class="kpi-card__sub">Loading...</div></div>
+          </div>
+
+          <div class="grid-2">
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Preferred Subjects</h2>
+                <a href="syllabus.html" class="card-link">Open Syllabus</a>
+              </div>
+              <div class="subject-grid" id="profile-subjects"></div>
+            </section>
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Recent Milestones</h2>
+                <a href="achievements.html" class="card-link">View All</a>
+              </div>
+              <div class="stack-list" id="profile-milestones">
+                <div class="list-item"><div class="list-item__main"><div class="list-item__meta">Loading earned milestones...</div></div></div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

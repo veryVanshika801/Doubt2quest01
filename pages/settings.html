@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="settings" data-title="Settings">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title">Account <span class="accent-word accent-word--yellow">Settings</span></h1>
+              <p class="page-hero__sub">Update your profile details, learning preferences, notifications, password, and session controls.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:1rem;">Profile Details</h2>
+              <form id="settings-profile-form" class="form-stack">
+                <div class="form-field">
+                  <label for="set-name" class="form-label">Full name</label>
+                  <input id="set-name" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="set-email" class="form-label">Email address</label>
+                  <input id="set-email" type="email" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="set-level" class="form-label">Learning level</label>
+                  <select id="set-level" class="form-select">
+                    <option value="high_school">High School</option>
+                    <option value="undergraduate">Undergraduate</option>
+                    <option value="postgraduate">Postgraduate</option>
+                    <option value="self_paced">Self-Paced Learner</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="set-track" class="form-label">Active learning track</label>
+                  <select id="set-track" class="form-select">
+                    <option value="custom">Custom / Personal</option>
+                    <option value="cbse_11">CBSE Class 11 (2025–26)</option>
+                    <option value="cbse_12">CBSE Class 12 (2025–26)</option>
+                    <option value="btech_cse">BTech CSE (Starter Template)</option>
+                    <option value="btech_aiml">BTech AIML (Starter Template)</option>
+                    <option value="btech_ece">BTech ECE (Starter Template)</option>
+                    <option value="btech_mech">BTech Mechanical (Starter Template)</option>
+                    <option value="bca">BCA (Starter Template)</option>
+                    <option value="bsc">BSc (Starter Template)</option>
+                    <option value="jee_main">JEE Main (Paper 1 · 2025–26)</option>
+                    <option value="jee_advanced">JEE Advanced (2025–26)</option>
+                    <option value="neet_ug">NEET (UG · 2025–26)</option>
+                  </select>
+                  <span class="form-hint" style="font-size:0.78rem;color:var(--color-muted);">Switching tracks preserves all doubts, quizzes, flashcards, XP, and progress in other tracks. <a href="onboarding.html" class="card-link">Change Academic Setup</a> · <a href="syllabus.html" class="card-link">Syllabus Tracker</a></span>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="set-class-sem" class="form-label">Class / Semester</label>
+                    <input id="set-class-sem" class="form-input" placeholder="e.g. Class 12 or Sem 3" />
+                  </div>
+                  <div class="form-field">
+                    <label for="set-exam-goal" class="form-label">Exam goal</label>
+                    <input id="set-exam-goal" class="form-input" placeholder="e.g. Boards 2026 / JEE Main" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="set-university" class="form-label">School / University</label>
+                    <input id="set-university" class="form-input" placeholder="Optional institution name" />
+                  </div>
+                  <div class="form-field">
+                    <label for="set-regulation" class="form-label">Board / Regulation</label>
+                    <input id="set-regulation" class="form-input" placeholder="e.g. CBSE, R22, Autonomous" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="set-academic-year" class="form-label">Academic year</label>
+                    <input id="set-academic-year" class="form-input" placeholder="e.g. Year 1 or 2025-26" />
+                  </div>
+                  <div class="form-field">
+                    <label for="set-semester" class="form-label">Semester <span class="form-hint">(if applicable)</span></label>
+                    <input id="set-semester" class="form-input" placeholder="e.g. Sem 1, Sem 3" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="set-electives" class="form-label">Electives <span class="form-hint">(comma-separated, optional)</span></label>
+                  <input id="set-electives" class="form-input" placeholder="e.g. Cloud Computing, Discrete Math" />
+                </div>
+                <div class="form-field">
+                  <label for="set-subjects" class="form-label">Preferred subjects <span class="form-hint">(comma-separated)</span></label>
+                  <input id="set-subjects" class="form-input" placeholder="e.g. Physics, Chemistry, Mathematics" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn--dark">Save Profile Preferences</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:1rem;">Change Password</h2>
+              <form id="settings-password-form" class="form-stack">
+                <div class="form-field">
+                  <label for="set-current-password" class="form-label">Current password</label>
+                  <input id="set-current-password" type="password" class="form-input" placeholder="Enter current password" />
+                </div>
+                <div class="form-field">
+                  <label for="set-new-password" class="form-label">New password</label>
+                  <input id="set-new-password" type="password" class="form-input" placeholder="Minimum 8 characters" />
+                </div>
+                <div class="form-field">
+                  <label for="set-confirm-password" class="form-label">Confirm new password</label>
+                  <input id="set-confirm-password" type="password" class="form-input" placeholder="Re-enter new password" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn--outline">Update Password</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="grid-2">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.5rem;">Learning &amp; Notification Preferences</h2>
+              <div class="switch-row">
+                <div><strong>Daily Quest Reminder</strong><div class="text-muted" style="font-size:0.82rem;">Show a daily prompt to keep your streak alive.</div></div>
+                <label class="toggle-switch"><input type="checkbox" checked data-pref-toggle="Daily Quest Reminder" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="switch-row">
+                <div><strong>Weak Topic Alerts</strong><div class="text-muted" style="font-size:0.82rem;">Highlight topics where quiz accuracy drops below 60%.</div></div>
+                <label class="toggle-switch"><input type="checkbox" checked data-pref-toggle="Weak Topic Alerts" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="switch-row">
+                <div><strong>Weekly Progress Digest</strong><div class="text-muted" style="font-size:0.82rem;">Summarize XP, quizzes, and doubts solved each Sunday.</div></div>
+                <label class="toggle-switch"><input type="checkbox" data-pref-toggle="Weekly Progress Digest" /><span class="toggle-slider"></span></label>
+              </div>
+              <div class="switch-row">
+                <div><strong>AI Memory Personalization</strong><div class="text-muted" style="font-size:0.82rem;">Use your saved learning history and preferences when generating AI answers. <a href="memory.html" class="card-link">Manage, export, or clear AI memory</a></div></div>
+                <label class="toggle-switch"><input type="checkbox" checked data-pref-toggle="AI Memory Personalization" /><span class="toggle-slider"></span></label>
+              </div>
+            </section>
+
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.65rem;">Session &amp; Account</h2>
+              <p class="text-muted" style="font-size:0.9rem;margin-bottom:1.15rem;">
+                Signing out revokes your active session token on the server and returns you to the login screen.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+                <button type="button" class="btn btn--dark" id="settings-logout-btn">Log Out</button>
+                <a href="../index.html" class="btn btn--outline">Back to Landing Page</a>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="dashboard" data-title="Dashboard">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar" aria-label="Sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="demo-banner" id="dash-status-banner">
+            <span id="dash-status-text"><strong>Loading your dashboard...</strong></span>
+            <a href="doubt.html" class="card-link">Ask a Doubt →</a>
+          </div>
+
+          <!-- A. Welcome Section -->
+          <section class="welcome-banner">
+            <div>
+              <h1 class="welcome-banner__title">
+                Welcome back, <span class="accent-word accent-word--dark" id="dash-student-name">Student</span>!
+              </h1>
+              <p class="welcome-banner__text" id="dash-welcome-sub">
+                Small daily clarity beats last-minute cramming. Finish one quest or solve one tough doubt today to build your learning streak.
+              </p>
+              <div class="meta-line" id="dash-track-line" style="margin-top:0.35rem;margin-bottom:0.8rem;font-weight:600;color:var(--color-ink-soft);"></div>
+              <div class="welcome-banner__actions">
+                <a href="doubt.html" class="btn btn--dark">Ask a Doubt</a>
+                <a href="daily-quest.html" class="btn btn--outline">Open Today&apos;s Quest</a>
+                <a href="syllabus.html" class="btn btn--outline">Syllabus Tracker</a>
+                <a href="onboarding.html" class="btn btn--outline">Academic Setup</a>
+              </div>
+            </div>
+            <img src="../assets/illustrations/smart-learning-desk.jpg" alt="Student studying at desk with laptop and flashcards" class="welcome-banner__art" />
+          </section>
+
+          <!-- B. Learning Statistics (6 KPIs) -->
+          <section class="kpi-grid" aria-label="Learning statistics" id="dash-kpi-grid"></section>
+
+          <!-- C & D: Continue Learning + Today's Quest -->
+          <div class="grid-asym">
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Continue Learning</h2>
+                <a href="quest.html" class="card-link">View All Quests</a>
+              </div>
+              <div class="stack-list" id="dash-continue-list"></div>
+            </section>
+
+            <section class="surface-card surface-card--dark on-dark">
+              <div class="card-head">
+                <h2 class="card-title">Today&apos;s Quest</h2>
+                <span class="status-text" style="color: var(--color-yellow);" id="dash-dq-xp">+60 XP</span>
+              </div>
+              <h3 class="display-md" style="font-size: 1.35rem; margin-bottom: 0.45rem;" id="dash-dq-title">Daily Brain Quest</h3>
+              <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;" id="dash-dq-meta">
+                Open to start today&apos;s 3-step focused challenge
+              </p>
+              <div class="progress-track" style="margin-bottom: 0.5rem;">
+                <div class="progress-fill progress-fill--yellow" id="dash-dq-bar" style="width: 0%;"></div>
+              </div>
+              <div class="meta-line meta-line--dark" style="margin-bottom: 1.25rem;" id="dash-dq-progress">
+                <span>0 of 3 steps completed</span>
+              </div>
+              <a href="daily-quest.html" class="btn btn--yellow btn--full" id="dash-dq-btn">Open Daily Quest</a>
+            </section>
+          </div>
+
+          <!-- E & F: Weekly Activity Chart + Recommended Revision -->
+          <div class="grid-asym">
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Weekly Learning Activity</h2>
+                <span class="text-muted" id="dash-chart-sub" style="font-size: 0.82rem;">Minutes studied</span>
+              </div>
+              <div class="bar-chart" id="dash-weekly-chart" aria-label="Weekly study minutes chart"></div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Recommended Revision</h2>
+                <a href="revision.html" class="card-link">Full Plan</a>
+              </div>
+              <div class="stack-list" id="dash-revision-list"></div>
+            </section>
+          </div>
+
+          <!-- G, H, I: Recent Doubts + Achievements + Study Planner Preview -->
+          <div class="grid-3">
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Recent Doubts</h2>
+                <a href="doubt.html" class="card-link">History</a>
+              </div>
+              <div class="stack-list" id="dash-doubts-list"></div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Achievements</h2>
+                <a href="achievements.html" class="card-link">All Badges</a>
+              </div>
+              <div class="stack-list" id="dash-badges-list"></div>
+            </section>
+
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">Upcoming Study Tasks</h2>
+                <a href="planner.html" class="card-link">Planner</a>
+              </div>
+              <div class="stack-list" id="dash-tasks-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+  </body>
+</html>

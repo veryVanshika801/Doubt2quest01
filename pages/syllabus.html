@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syllabus — DOUBT2QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="syllabus" data-title="Syllabus">
+    <div class="app-shell" id="app-shell">
+      <aside class="app-sidebar" id="app-sidebar"></aside>
+      <div class="app-main">
+        <header class="app-topbar" id="app-topbar"></header>
+        <main class="app-content">
+          <div class="page-hero">
+            <div>
+              <h1 class="page-hero__title"><span class="accent-word accent-word--dark">Syllabus</span> Tracker</h1>
+              <p class="page-hero__sub">Manage separate syllabuses for School (Class 11 &amp; 12), College (BTech, BCA, BSc starter templates), and Competitive Exams (JEE Main, JEE Advanced, NEET UG) without losing progress.</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="onboarding.html" class="btn btn--outline btn--sm">Change Academic Setup</a>
+              <button type="button" class="btn btn--outline btn--sm" id="syl-load-java-btn">Load Java Starter Track</button>
+              <a href="pdf-learning.html?doc_type=official_syllabus" class="btn btn--outline btn--sm">Upload Syllabus PDF</a>
+              <button type="button" class="btn btn--yellow btn--sm" id="syl-recommend-btn">Study Sequence &amp; Advice</button>
+            </div>
+          </div>
+
+          <!-- Academic Track Explorer & Loader -->
+          <section class="surface-card surface-card--yellow" id="syl-track-explorer">
+            <div class="card-head" style="flex-wrap:wrap;gap:0.65rem;">
+              <div>
+                <h2 class="card-title">Academic Track Explorer</h2>
+                <p class="text-muted" style="font-size:0.82rem;margin-top:0.15rem;">Select a syllabus track to inspect its source attribution, choose subjects, and load them non-destructively.</p>
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;max-width:100%;min-width:0;">
+                <select id="syl-catalog-select" class="form-select" style="width:100%;max-width:320px;min-width:0;" aria-label="Select academic syllabus track"></select>
+                <button type="button" class="btn btn--outline btn--sm" id="syl-set-active-btn">Set Active Track</button>
+              </div>
+            </div>
+
+            <div id="syl-catalog-info" class="alert alert--info" hidden style="margin-bottom:0.85rem;font-size:0.84rem;overflow-wrap:anywhere;"></div>
+            <div id="syl-catalog-subjects" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <button type="button" class="btn btn--dark btn--sm" id="syl-load-selected-btn">Load Selected Subjects</button>
+              <button type="button" class="btn btn--outline btn--sm" id="syl-load-full-btn">Load Full Track</button>
+              <span class="meta-line" id="syl-catalog-hint" style="font-size:0.8rem;">Existing progress is always preserved.</span>
+            </div>
+          </section>
+
+          <section class="kpi-grid kpi-grid--4" id="syl-overall-kpis" aria-label="Overall syllabus metrics"></section>
+
+          <section class="surface-card" id="syl-overall-card">
+            <div class="card-head" style="flex-wrap:wrap;gap:0.5rem;">
+              <h2 class="card-title" id="syl-overall-title">Overall Syllabus Completion</h2>
+              <span class="status-text status-text--ok tabular-nums" id="syl-overall-pct">0% complete</span>
+            </div>
+            <div class="progress-track" style="height:10px;margin-bottom:0.65rem;">
+              <div class="progress-fill progress-fill--yellow" id="syl-overall-bar" style="width:0%;"></div>
+            </div>
+            <p class="text-muted" id="syl-active-source-note" style="font-size:0.82rem;margin:0;"></p>
+            <div id="syl-insights-bar" class="grid-3" style="margin-top:0.85rem;gap:0.65rem;" hidden></div>
+          </section>
+
+          <section class="surface-card" id="syl-rec-panel" hidden>
+            <div class="card-head">
+              <h2 class="card-title" id="syl-rec-title">Recommended Study Sequence</h2>
+              <div style="display:flex;align-items:center;gap:0.6rem;">
+                <span class="status-text" id="syl-rec-source"></span>
+                <button type="button" class="btn btn--ghost btn--sm" id="syl-rec-close">Close</button>
+              </div>
+            </div>
+            <div class="alert alert--info" id="syl-rec-notice" hidden style="margin-bottom:0.85rem;"></div>
+            <p id="syl-rec-summary" style="font-size:0.9rem;margin-bottom:0.85rem;"></p>
+            <div class="stack-list" id="syl-rec-list"></div>
+            <div id="syl-rec-focus-wrap" hidden style="margin-top:0.9rem;">
+              <div class="meta-line" style="font-weight:700;margin-bottom:0.35rem;">Revision Focus</div>
+              <div id="syl-rec-focus" style="font-size:0.86rem;"></div>
+            </div>
+          </section>
+
+          <div class="grid-asym">
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.7rem;">Add Custom Subject</h2>
+              <form id="syl-add-subject-form" class="form-stack">
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                  <input id="syl-subject-name" class="form-input" style="flex:1;min-width:180px;" placeholder="e.g. Data Structures, Physics" required />
+                  <button type="submit" class="btn btn--dark btn--sm">Add Subject</button>
+                </div>
+                <div class="form-row">
+                  <input id="syl-subject-exam-date" type="date" class="form-input" aria-label="Optional exam date" />
+                  <input id="syl-subject-source-note" class="form-input" placeholder="Source / regulation note (optional)" />
+                </div>
+              </form>
+            </section>
+            <section class="surface-card">
+              <h2 class="card-title" style="margin-bottom:0.7rem;">Add Topic to Active Subject</h2>
+              <form id="syl-add-topic-form" class="form-stack">
+                <div class="form-row">
+                  <input id="syl-topic-chapter" class="form-input" placeholder="Chapter / Unit (e.g. Unit 1)" />
+                  <input id="syl-topic-title" class="form-input" placeholder="Topic name (e.g. Binary Search)" required />
+                </div>
+                <div class="form-row">
+                  <input id="syl-topic-subtopics" class="form-input" placeholder="Subtopics (optional, comma-separated)" />
+                  <select id="syl-topic-diff" class="form-select" style="width:auto;min-width:140px;">
+                    <option value="">Difficulty</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Core">Core</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <input id="syl-topic-notes" class="form-input" placeholder="Optional study notes or focus areas" />
+                  <select id="syl-topic-status" class="form-select" style="width:auto;min-width:150px;">
+                    <option value="pending">Not Started</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn--yellow btn--sm" id="syl-add-topic-btn">Add Topic</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="surface-card">
+            <!-- Saved Tracks Filter & Search Controls -->
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;margin-bottom:0.85rem;">
+              <div class="filter-bar" id="syl-saved-tracks"></div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <input type="search" id="syl-search-input" class="form-input" style="min-width:190px;padding:0.35rem 0.65rem;font-size:0.84rem;" placeholder="Search chapter or topic..." aria-label="Search syllabus topics" />
+                <select id="syl-status-filter" class="form-select" style="width:auto;padding:0.35rem 0.6rem;font-size:0.84rem;" aria-label="Filter by topic status">
+                  <option value="">All statuses</option>
+                  <option value="pending">Not Started</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="needs_revision">Needs Revision</option>
+                  <option value="mastered">Mastered (Verified)</option>
+                </select>
+              </div>
+            </div>
+            <div id="syl-breadcrumb" class="meta-line" style="font-size:0.78rem;margin-bottom:0.6rem;"></div>
+
+            <div class="card-head" style="flex-wrap:wrap;gap:0.6rem;">
+              <div class="filter-bar" id="syllabus-subjects"></div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn--outline btn--sm" id="syl-rename-subject-btn" hidden>Edit Subject</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="syl-del-subject-btn" hidden>Delete Subject</button>
+              </div>
+            </div>
+
+            <form id="syl-rename-subject-form" hidden style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+              <input id="syl-rename-subject-input" class="form-input" style="flex:1;min-width:180px;" placeholder="New subject name" required />
+              <input id="syl-rename-exam-date" type="date" class="form-input" style="width:auto;" aria-label="Exam date" />
+              <input id="syl-rename-source-note" class="form-input" style="flex:1;min-width:180px;" placeholder="Source / regulation note" />
+              <button type="submit" class="btn btn--dark btn--sm">Save Subject</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="syl-rename-cancel-btn">Cancel</button>
+            </form>
+
+            <div class="card-head" style="margin-bottom:0.45rem;">
+              <div>
+                <h2 class="card-title" id="syllabus-summary-title">Select or add a subject</h2>
+                <div class="meta-line" id="syllabus-subject-meta" style="margin-top:0.15rem;font-size:0.8rem;"></div>
+              </div>
+              <span class="status-text status-text--ok tabular-nums" id="syllabus-summary-pct">0% complete</span>
+            </div>
+            <div class="progress-track" style="height:10px;">
+              <div class="progress-fill progress-fill--yellow" id="syllabus-summary-bar" style="width:0%;"></div>
+            </div>
+          </section>
+
+          <div class="stack-list" id="syllabus-chapters"></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Topic Details Drawer / Modal -->
+    <div id="syl-topic-modal" hidden role="dialog" aria-modal="true" aria-labelledby="syl-topic-modal-title" style="position:fixed;inset:0;z-index:1200;background:rgba(25,25,25,0.45);display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div class="surface-card" style="max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:1.4rem;position:relative;">
+        <div class="card-head" style="margin-bottom:0.85rem;align-items:flex-start;">
+          <div>
+            <div class="meta-line" id="syl-topic-modal-crumb" style="font-size:0.76rem;margin-bottom:0.2rem;"></div>
+            <h2 class="display-md" id="syl-topic-modal-title" style="margin:0;">Topic Details</h2>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="syl-topic-modal-close" aria-label="Close topic details">Close</button>
+        </div>
+        <div id="syl-topic-modal-body" class="form-stack" style="font-size:0.9rem;"></div>
+        <div id="syl-topic-modal-actions" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1rem;padding-top:0.85rem;border-top:1px solid rgba(25,25,25,0.1);"></div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/syllabus.js" defer></script>
+  </body>
+</html>

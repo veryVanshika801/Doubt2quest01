@@ -1,0 +1,29 @@
+{
+  "name": "doubt2quest",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "DOUBT2QUEST — AI-powered personalised learning platform migrated to Node.js and Express.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --input-type=module -e \"import fs from 'fs'; import {execFileSync} from 'child_process'; const files=['server.js',...fs.readdirSync('server').filter(f=>f.endsWith('.js')).map(f=>'server/'+f),...fs.readdirSync('js').filter(f=>f.endsWith('.js')).map(f=>'js/'+f)]; for(const f of files){execFileSync(process.execPath,['--check',f],{stdio:'inherit'});} console.log('Checked '+files.length+' JS files OK');\"",
+    "lint": "node --input-type=module -e \"import fs from 'fs'; import {execFileSync} from 'child_process'; const files=['server.js',...fs.readdirSync('server').filter(f=>f.endsWith('.js')).map(f=>'server/'+f),...fs.readdirSync('js').filter(f=>f.endsWith('.js')).map(f=>'js/'+f)]; for(const f of files){execFileSync(process.execPath,['--check',f],{stdio:'inherit'});} console.log('Linted '+files.length+' JS files OK');\"",
+    "test:memory": "node tests/memory-evaluation.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@libsql/client": "^0.18.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
+  }
+}
