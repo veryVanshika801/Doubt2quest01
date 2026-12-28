@@ -2,97 +2,90 @@
 
 ### Turn every doubt into a learning journey.
 
-DOUBT2QUEST is an AI-powered, personalised learning platform designed to help students move beyond simply getting an answer. It brings doubt solving, guided practice, revision, and progress tracking into one place .
+**DOUBT2QUEST** is an AI-powered learning platform that helps students understand difficult topics, practise what they learn, revise important concepts, and track their progress — all in one place.
+
+<p align="center">
+  <a href="https://doubt2quest01.vercel.app/index.html">Live Demo</a> |
+  <a href="https://github.com/veryVanshika801/Doubt2quest01">GitHub Repository</a>
+</p>
 
 **Ask → Understand → Practise → Revise → Improve**
-
-[Explore the repository](https://github.com/veryVanshika801/Doubt2quest01)
 
 ---
 
 ## What is DOUBT2QUEST?
 
-Learning can become difficult when explanations, practice questions, notes, and progress are scattered across different tools. DOUBT2QUEST brings these parts of the learning process together in a single workspace.
+Students often use different apps for solving doubts, making notes, practising questions, and tracking their studies.
 
-Students can ask questions, work through learning quests, practise with quizzes and flashcards, learn from PDF material, organise study sessions, and review their progress.
+DOUBT2QUEST brings these learning activities together in one platform.
 
-The goal is simple: make learning more structured, interactive, and easier to continue.
+Students can ask AI to explain a topic, follow guided learning quests, test themselves with quizzes, revise using flashcards, study from PDFs, organise study sessions, and monitor their learning progress.
+
+The aim is to make studying more organised, interactive, and easier to continue every day.
 
 ## Features
 
-| Feature | What it helps students do |
-| --- | --- |
-| **AI Doubt Solver** | Ask questions and get learning support powered by Gemini. |
-| **Learning Quests** | Turn topics into guided, goal-oriented learning activities. |
-| **Quiz Arena** | Practise concepts and check understanding with quizzes. |
-| **Flashcards** | Review important terms, facts, and concepts. |
-| **PDF Learning** | Upload PDF material and work with its extracted text. |
-| **Knowledge Map** | Explore learning topics and how concepts connect. |
-| **Revision Coach** | Organise and revisit topics that need more practice. |
-| **Smart Study Planner** | Plan study sessions and learning tasks. |
-| **Syllabus Tracker** | Keep track of topics and learning progress. |
-| **Learning Analytics** | Review activity and progress over time. |
-| **Daily Quest** | Keep learning with a focused daily activity. |
-| **Achievements** | Recognise milestones and completed learning goals. |
-| **Confidence Check** | Reflect on confidence while learning. |
+| Feature | What it does |
+|---|---|
+| **AI Doubt Solver** | Ask questions and get AI-generated explanations. |
+| **Learning Quests** | Learn topics through guided tasks and activities. |
+| **Quiz Arena** | Test your understanding with quizzes. |
+| **Flashcards** | Revise important concepts using question-and-answer cards. |
+| **PDF Learning** | Upload PDFs and learn from their extracted text. |
+| **Knowledge Map** | Explore topics and connected concepts. |
+| **Revision Coach** | Revisit topics that need more practice. |
+| **Smart Study Planner** | Organise study sessions and learning tasks. |
+| **Syllabus Tracker** | Track completed topics in your syllabus. |
+| **Learning Analytics** | View your learning activity and progress. |
+| **Daily Quest** | Complete a focused learning activity every day. |
+| **Achievements** | Track milestones and completed goals. |
+| **Confidence Check** | Reflect on your confidence while learning. |
 | **Learning Memory** | Support continuity across learning interactions. |
+| **Code Playground** | Practise coding and work on programming problems. |
+| **Explain Differently** | Explore alternative explanations of difficult concepts. |
 
-> Availability of individual AI-powered actions depends on the required server-side configuration.
+*Some AI-powered features require server-side API configuration.*
 
 ## Technology Stack
 
-**Frontend**
-- HTML5
-- CSS3
-- Vanilla JavaScript
-
-**Backend**
-- Node.js 22.13+
-- Express
-
-**Database**
-- `@libsql/client`
-- Turso / libSQL for hosted persistence
-- Local SQLite fallback for development
-
-**AI and document processing**
-- Google Gemini API via `@google/genai`
-- `pdf-parse` for PDF text extraction
-- `multer` for handling uploads
-
-**Authentication and security**
-- JSON Web Tokens (`jsonwebtoken`)
-- `bcryptjs` for password hashing
-- `express-rate-limit`
-- CORS origin configuration
+| Component | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend | Node.js, Express.js |
+| Database | Turso, libSQL, SQLite |
+| AI Integration | Google Gemini API |
+| PDF Processing | pdf-parse |
+| File Uploads | multer |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Security | express-rate-limit, CORS |
+| Deployment | Vercel, Render, Turso |
 
 ## Project Structure
 
 ```text
 DOUBT2QUEST/
-├── assets/             # Static assets
-├── css/                # Stylesheets
-├── js/                 # Frontend JavaScript
-├── pages/              # Learning and dashboard pages
-├── server/             # Backend routes and services
-├── tests/              # Evaluation and test files
-├── index.html          # Main entry page
-├── login.html          # Login page
-├── signup.html         # Registration page
-├── server.js           # Express application entry point
-├── package.json        # Dependencies and scripts
-├── render.yaml         # Render deployment blueprint
-└── .env.example        # Environment variable template
+├── assets/          # Images and other assets
+├── css/             # Stylesheets
+├── js/              # Frontend JavaScript
+├── pages/           # Application pages
+├── server/          # Backend routes and services
+├── tests/           # Evaluation and test files
+├── index.html       # Main entry page
+├── login.html       # Login page
+├── signup.html      # Registration page
+├── server.js        # Backend entry point
+├── package.json     # Project dependencies
+├── render.yaml      # Render deployment configuration
+└── .env.example     # Environment variable template
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) **22.13.0 or newer**
-- npm (included with Node.js)
-- A Gemini API key for AI-powered features
-- A Turso database URL and auth token for hosted persistent storage
+- Node.js 22.13.0 or newer
+- npm
+- Gemini API key for AI-powered features
 
 ### 1. Clone the repository
 
@@ -109,17 +102,19 @@ npm install
 
 ### 3. Configure environment variables
 
-Create your local environment file:
+Create a local `.env` file:
 
 ```bash
 cp .env.example .env
 ```
 
-Open `.env` and add the required values. At minimum, configure `GEMINI_API_KEY` to use AI-powered features.
+Open `.env` and add your required configuration.
 
-For local development, leave `TURSO_DATABASE_URL` unset to use the local SQLite fallback. For hosted deployment, configure both `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`.
+At minimum, configure `GEMINI_API_KEY` to enable AI-powered features.
 
-**Keep secrets private:** never commit your real `.env` file, API keys, database tokens, or JWT secrets.
+For local development, the application can use SQLite. For hosted database storage, configure both `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`.
+
+**Important:** Never upload your actual `.env` file, API keys, database tokens, or JWT secrets to GitHub.
 
 ### 4. Start the application
 
@@ -127,104 +122,120 @@ For local development, leave `TURSO_DATABASE_URL` unset to use the local SQLite 
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open the application in your browser:
 
-## Available Scripts
+```text
+http://localhost:3000
+```
+
+## Available Commands
 
 | Command | Purpose |
-| --- | --- |
+|---|---|
 | `npm install` | Install project dependencies. |
-| `npm run dev` | Start the application locally. |
-| `npm start` | Start the application using the production start command. |
+| `npm run dev` | Start the development server. |
+| `npm start` | Start the application using the production command. |
 | `npm run build` | Check JavaScript files for syntax errors. |
-| `npm run lint` | Run the project's JavaScript syntax checks. |
-| `npm run test:memory` | Run the persistent-memory evaluation suite. |
+| `npm run lint` | Run JavaScript syntax checks. |
+| `npm run test:memory` | Run the memory evaluation tests. |
 
 ## Environment Variables
 
 Configure these values in your local `.env` file or your hosting provider's environment settings.
 
-| Variable | Purpose | Notes |
-| --- | --- | --- |
-| `APP_ENV` | Application environment | Use `production` for deployment. |
-| `GEMINI_API_KEY` | Gemini API authentication | Required for AI features; keep it server-side. |
-| `GEMINI_MODEL` | Gemini model selection | Defaults to `gemini-helium`. |
-| `TURSO_DATABASE_URL` | Hosted libSQL database URL | Optional locally; configure for hosted persistence. |
-| `TURSO_AUTH_TOKEN` | Turso database authentication | Required when using Turso. Treat as a secret. |
-| `JWT_SECRET_KEY` | Signs authentication tokens | Required in production; use a strong secret of at least 32 characters. |
-| `SQLITE_DB_PATH` | Local SQLite database location | Defaults to `data/doubt2quest.db`. |
-| `UPLOADS_DIR` | Local PDF upload directory | Optional; production text-only PDF handling does not require it. |
-| `CORS_ORIGINS` | Allowed browser origins | Comma-separated origins, without trailing slashes. |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Authentication token lifetime | Defaults to `60`. |
-| `AI_REQUEST_TIMEOUT_SECONDS` | AI request timeout | Defaults to `60`. |
-| `MAX_UPLOAD_MB` | Maximum PDF upload size | Defaults to `10` MB. |
-| `PORT` | Server port | Render supplies this automatically. |
+| Variable | Purpose |
+|---|---|
+| `APP_ENV` | Application environment. |
+| `GEMINI_API_KEY` | Gemini API authentication. |
+| `GEMINI_MODEL` | Gemini model selection. |
+| `TURSO_DATABASE_URL` | Hosted database URL. |
+| `TURSO_AUTH_TOKEN` | Database authentication token. |
+| `JWT_SECRET_KEY` | Signs authentication tokens. |
+| `SQLITE_DB_PATH` | Local SQLite database location. |
+| `UPLOADS_DIR` | PDF upload directory. |
+| `CORS_ORIGINS` | Allowed frontend origins. |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Authentication token lifetime. |
+| `AI_REQUEST_TIMEOUT_SECONDS` | AI request timeout. |
+| `MAX_UPLOAD_MB` | Maximum PDF upload size. |
+| `PORT` | Application server port. |
 
-Generate a strong JWT secret locally with:
+See `.env.example` for the complete configuration.
+
+Generate a strong JWT secret locally using:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Do not share or commit the generated value.
+Keep the generated value private.
 
-## Deployment: Render + Turso
+## Deployment
 
-The repository includes a `render.yaml` Blueprint for deploying the Express application on Render and using Turso as the hosted database.
+DOUBT2QUEST uses separate services for its frontend, backend, and hosted database.
 
-### 1. Set up Turso
+- **Vercel:** Frontend deployment.
+- **Render:** Backend application hosting.
+- **Turso:** Hosted database and persistent storage.
 
-1. Create an account at [Turso](https://turso.tech/).
-2. Create a database in a region suitable for your deployment.
-3. Copy its database URL.
-4. Generate a database authentication token.
+### Frontend Deployment
 
-### 2. Deploy to Render
+1. Push the project repository to GitHub.
+2. Import the repository into Vercel.
+3. Configure the required project settings.
+4. Deploy the frontend.
+5. Open the generated Vercel URL to access the application.
 
-1. Push the repository to GitHub.
-2. Open the [Render Dashboard](https://dashboard.render.com/).
-3. Choose **New → Blueprint**.
-4. Connect this GitHub repository and allow Render to read `render.yaml`.
-5. Add the requested secret values:
-   - `TURSO_DATABASE_URL`
-   - `TURSO_AUTH_TOKEN`
-   - `GEMINI_API_KEY`
-6. Deploy the service and wait for the build to finish.
+### Backend Deployment
 
-The Blueprint configures the Node runtime, build and start commands, health-check path, and generated JWT secret.
+1. Connect the GitHub repository to Render.
+2. Configure the required environment variables.
+3. Deploy the Node.js application.
+4. Wait for the deployment to finish.
+5. Check the backend health endpoint.
 
-### 3. Check the deployment
-
-Visit:
+Backend health endpoint:
 
 ```text
-https://<your-render-service>.onrender.com/api/health
+https://doubt2quest-8hk0.onrender.com/api/health
 ```
 
-Confirm that the health response reports a successful database connection. When using Turso, it should identify the Turso database backend.
+### Database Setup
 
-**Hosting note:** Render's free web services may spin down after inactivity. The first request after a period of inactivity can take longer while the service wakes up.
+Turso provides hosted database storage using libSQL.
+
+Configure the following environment variables on the backend:
+
+- `TURSO_DATABASE_URL`
+- `TURSO_AUTH_TOKEN`
+
+For local development, SQLite can be used as a fallback.
 
 ## Security and Current Limitations
 
-- Keep `.env`, API keys, database tokens, JWT secrets, and local database files out of version control.
-- Production startup validates the JWT secret and rejects missing, weak, or placeholder values.
-- Demo login is intended for non-production environments and is disabled in production.
-- PDF uploads are validated and parsed by the server. In production text-only mode, extracted text is stored in the database rather than relying on temporary server disk.
-- OCR for scanned or image-only PDFs is not included.
-- Password-reset email delivery needs an SMTP or email-provider integration.
+- Environment files, API keys, database tokens, and JWT secrets should never be committed to version control.
+- Production startup validates the JWT secret.
+- Demo login is disabled in production.
+- PDF uploads are validated and processed on the server.
+- Scanned or image-only PDF OCR is not included.
+- Password-reset email delivery requires an email-provider integration.
+- AI features depend on valid API configuration and service availability.
+- Render's free services may take some time to wake up after inactivity.
 
 ## Contributing
 
-Contributions, bug reports, and ideas are welcome.
+Contributions, suggestions, and bug reports are welcome.
 
-1. Fork the repository.
-2. Create a branch for your change.
-3. Make your changes and run the relevant checks.
-4. Open a pull request with a clear explanation of what changed.
+1. Fork this repository.
+2. Create a new branch for your changes.
+3. Make your changes and test them.
+4. Submit a pull request with a clear explanation.
 
 ## Project
 
-**DOUBT2QUEST** — a learning companion built to turn questions into progress.
+**DOUBT2QUEST** is built around one simple idea: learning should be more than just finding answers.
 
-If you find the project useful, consider giving the repository a star.
+It should help students understand, practise, revise, and improve continuously.
+
+**Every doubt deserves a quest.**
+
+If you find this project useful, consider giving the repository a star.
