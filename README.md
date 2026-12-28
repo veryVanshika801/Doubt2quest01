@@ -2,7 +2,7 @@
 
 ### Turn every doubt into a learning journey.
 
-DOUBT2QUEST is an AI-powered, personalised learning platform designed to help students move beyond simply getting an answer. It brings doubt solving, guided practice, revision, and progress tracking into one place.
+DOUBT2QUEST is an AI-powered, personalised learning platform designed to help students move beyond simply getting an answer. It brings doubt solving, guided practice, revision, and progress tracking into one place .
 
 **Ask → Understand → Practise → Revise → Improve**
 
